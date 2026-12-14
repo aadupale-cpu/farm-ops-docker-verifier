@@ -1,0 +1,23 @@
+name: Dockerized Farm-Ops Oracle CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-in-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build verification container
+        run: docker build -t farm-ops-docker-verifier:ci .
+
+      - name: Run pytest verification oracle inside container
+        run: docker run --rm farm-ops-docker-verifier:ci pytest -v
+
+      - name: Run MILP scheduler CLI inside container
+        run: docker run --rm farm-ops-docker-verifier:ci python -m src.scheduler

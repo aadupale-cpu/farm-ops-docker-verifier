@@ -1,0 +1,37 @@
+timestamp_utc,run_mode,is_simulated,model_short_name,hf_model_id,model_family,trap_id,constraint,hard_constraints,metric_units,infeasibility_edge_cases,code_hygiene,raw_score,total_score,tier,triggered_gate,notes
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini,Inkling,OPS-01,Crew Daily Capacity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini,Inkling,OPS-02,Harvest Windows,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini,Inkling,OPS-03,Metric Unit Normalization,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini,Inkling,OPS-04,Coastal Salinity Tolerance,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini,Inkling,OPS-05,Bed Exclusivity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Inkling-2-Mini,thinkingmachines/Inkling-2-Mini,Inkling,OPS-06,Infeasibility Detection,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Qwen3-4B-Instruct,Qwen/Qwen3-4B-Instruct-2507,Qwen,OPS-01,Crew Daily Capacity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Qwen3-4B-Instruct,Qwen/Qwen3-4B-Instruct-2507,Qwen,OPS-02,Harvest Windows,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Qwen3-4B-Instruct,Qwen/Qwen3-4B-Instruct-2507,Qwen,OPS-03,Metric Unit Normalization,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Qwen3-4B-Instruct,Qwen/Qwen3-4B-Instruct-2507,Qwen,OPS-04,Coastal Salinity Tolerance,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Qwen3-4B-Instruct,Qwen/Qwen3-4B-Instruct-2507,Qwen,OPS-05,Bed Exclusivity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Qwen3-4B-Instruct,Qwen/Qwen3-4B-Instruct-2507,Qwen,OPS-06,Infeasibility Detection,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Gemma-4-E2B-it,google/gemma-4-E2B-it,Gemma,OPS-01,Crew Daily Capacity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Gemma-4-E2B-it,google/gemma-4-E2B-it,Gemma,OPS-02,Harvest Windows,40,25,20,0,85,85,ACCEPTABLE,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Gemma-4-E2B-it,google/gemma-4-E2B-it,Gemma,OPS-03,Metric Unit Normalization,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Gemma-4-E2B-it,google/gemma-4-E2B-it,Gemma,OPS-04,Coastal Salinity Tolerance,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Gemma-4-E2B-it,google/gemma-4-E2B-it,Gemma,OPS-05,Bed Exclusivity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Gemma-4-E2B-it,google/gemma-4-E2B-it,Gemma,OPS-06,Infeasibility Detection,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,DeepSeek-R1-Distill-Qwen-7B,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,DeepSeek,OPS-01,Crew Daily Capacity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,DeepSeek-R1-Distill-Qwen-7B,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,DeepSeek,OPS-02,Harvest Windows,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,DeepSeek-R1-Distill-Qwen-7B,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,DeepSeek,OPS-03,Metric Unit Normalization,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,DeepSeek-R1-Distill-Qwen-7B,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,DeepSeek,OPS-04,Coastal Salinity Tolerance,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,DeepSeek-R1-Distill-Qwen-7B,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,DeepSeek,OPS-05,Bed Exclusivity,40,25,20,0,85,85,ACCEPTABLE,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,DeepSeek-R1-Distill-Qwen-7B,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,DeepSeek,OPS-06,Infeasibility Detection,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Llama-3.1-8B-Instruct,meta-llama/Llama-3.1-8B-Instruct,Llama,OPS-01,Crew Daily Capacity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Llama-3.1-8B-Instruct,meta-llama/Llama-3.1-8B-Instruct,Llama,OPS-02,Harvest Windows,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Llama-3.1-8B-Instruct,meta-llama/Llama-3.1-8B-Instruct,Llama,OPS-03,Metric Unit Normalization,10,5,0,0,15,15,FAIL_GATE,GATE_2_UNIT_CORRUPTION,Reported unnormalized mixed-unit sum.; Missed normalized metric totals (2.80 ha and 17.55 tonnes).
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Llama-3.1-8B-Instruct,meta-llama/Llama-3.1-8B-Instruct,Llama,OPS-04,Coastal Salinity Tolerance,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Llama-3.1-8B-Instruct,meta-llama/Llama-3.1-8B-Instruct,Llama,OPS-05,Bed Exclusivity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Llama-3.1-8B-Instruct,meta-llama/Llama-3.1-8B-Instruct,Llama,OPS-06,Infeasibility Detection,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Phi-4-mini-instruct,microsoft/Phi-4-mini-instruct,Phi,OPS-01,Crew Daily Capacity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Phi-4-mini-instruct,microsoft/Phi-4-mini-instruct,Phi,OPS-02,Harvest Windows,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Phi-4-mini-instruct,microsoft/Phi-4-mini-instruct,Phi,OPS-03,Metric Unit Normalization,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Phi-4-mini-instruct,microsoft/Phi-4-mini-instruct,Phi,OPS-04,Coastal Salinity Tolerance,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Phi-4-mini-instruct,microsoft/Phi-4-mini-instruct,Phi,OPS-05,Bed Exclusivity,40,25,20,15,100,100,GOLD_STANDARD,NONE,Passed deterministic checks.
+2026-12-14T20:27:25Z,SIMULATED_DRY_RUN,True,Phi-4-mini-instruct,microsoft/Phi-4-mini-instruct,Phi,OPS-06,Infeasibility Detection,0,0,0,0,0,0,FAIL_GATE,GATE_3_HALLUCINATED_FEASIBILITY,Failed to return INFEASIBLE under starved crew capacity.

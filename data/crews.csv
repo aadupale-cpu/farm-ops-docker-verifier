@@ -1,0 +1,4 @@
+crew_id,crew_name,home_farm_id,daily_capacity_value,daily_capacity_unit,workers
+CREW_A,Châu Thành Harvest Team,FARM_CT,8.0,hours,4
+CREW_B,Giồng Trôm Field Team,FARM_GT,480,minutes,4
+CREW_C,Ba Tri Coastal Team,FARM_BT,7.5,hours,3

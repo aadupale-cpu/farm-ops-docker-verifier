@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bến Tre Smart Farm Lab — Kids Scheduling &amp; Salinity Playground</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0c0f14;
+      --card: #121720;
+      --border: #232b38;
+      --text: #f3f6fa;
+      --muted: #9aa7b8;
+      --green: #22c55e;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; color: var(--green); }
+    .sub { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat .val { font-size: 1.25rem; font-weight: 700; color: var(--blue); }
+    .stat .lbl { font-size: 0.8rem; color: var(--muted); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0d2a1c;
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .panel.active { display: block; }
+    h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .hint { color: var(--muted); margin: 0 0 14px; font-size: 0.92rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #1b2433;
+      color: var(--blue);
+      margin-right: 6px;
+    }
+    .badge.ok { background: #0f2e1d; color: var(--green); }
+    .badge.bad { background: #361417; color: var(--red); }
+    .badge.warn { background: #33240d; color: var(--amber); }
+    select, button.action {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #07090d;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    button.action {
+      background: #0f2e1d;
+      border-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.action.secondary {
+      background: #141c28;
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #07090d;
+      font-size: 0.92rem;
+    }
+    .bar-bg {
+      height: 10px;
+      background: #1d2532;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+    .bar-fill.over { background: var(--red); }
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .unit-row:last-child { border-bottom: none; }
+    .toggle-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #141c28;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toggle-btn.fixed {
+      background: #0f2e1d;
+      border-color: var(--green);
+      color: var(--green);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Bến Tre Smart Farm Lab</h1>
+      <p class="sub">Help 3 Mekong Delta farm teams harvest 6 crops on time without overworking crews, mixing up metric units, or planting sweet fruit in salty coastal soil.</p>
+      <div class="stats">
+        <div class="stat"><div class="val" id="stat-area">2.8 ha</div><div class="lbl">Total Farm Area</div></div>
+        <div class="stat"><div class="val" id="stat-yield">17.55 t</div><div class="lbl">Expected Harvest</div></div>
+        <div class="stat"><div class="val" id="stat-labor">26.0 h</div><div class="lbl">Total Team Work</div></div>
+        <div class="stat"><div class="val" id="stat-home">6 / 6</div><div class="lbl">Home-Farm Matches</div></div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab-sched', this)">1. Harvest Planner Game</button>
+      <button class="tab-btn" onclick="openTab('tab-salt', this)">2. Salty Water Challenge</button>
+      <button class="tab-btn" onclick="openTab('tab-units', this)">3. Metric Unit Detective</button>
+    </div>
+
+    <section id="tab-sched" class="panel active">
+      <h2>1. Plan the 5-Day Harvest</h2>
+      <p class="hint">Pick a harvest day (inside each crop's ripe window!) and a farm team. Remember: Crew A &amp; Crew B can work up to <strong>8.0 h/day</strong>, and Crew C up to <strong>7.5 h/day</strong>.</p>
+      <div class="grid" id="task-cards"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button class="action" style="flex:1;" onclick="checkSchedule()">Check My Schedule!</button>
+        <button class="action secondary" style="flex:1;" onclick="loadOptimal()">Show Optimal MILP Answer</button>
+      </div>
+      <div class="result-box" id="sched-result">Adjust any day or crew above, then tap <strong>Check My Schedule!</strong></div>
+    </section>
+
+    <section id="tab-salt" class="panel">
+      <h2>2. Can This Crop Survive Coastal Salt?</h2>
+      <p class="hint">In Bến Tre, inland Châu Thành has fresh river water (<strong>0.8 dS/m</strong>), while coastal Ba Tri gets salty sea water (<strong>3.8–4.2 dS/m</strong>). Pick a crop and a farm bed to test if it thrives!</p>
+      <div class="grid">
+        <div class="card">
+          <label for="salt-crop"><strong>Choose a Crop</strong></label>
+          <select id="salt-crop" onchange="checkSalinity()">
+            <option value="1.5">Green Pomelo (Bưởi da xanh) — Max 1.5 dS/m</option>
+            <option value="1.8">Water Spinach (Rau muống) — Max 1.8 dS/m</option>
+            <option value="2.5">Chili Pepper (Ớt hiểm) — Max 2.5 dS/m</option>
+            <option value="2.8">Dragon Fruit (Thanh long) — Max 2.8 dS/m</option>
+            <option value="4.5">OM18 Salt-Tolerant Rice — Max 4.5 dS/m</option>
+            <option value="5.0">Dwarf Coconut (Dừa xiêm lùn) — Max 5.0 dS/m</option>
+          </select>
+        </div>
+        <div class="card">
+          <label for="salt-bed"><strong>Choose a Farm Bed</strong></label>
+          <select id="salt-bed" onchange="checkSalinity()">
+            <option value="0.8">BED_01 — Châu Thành (0.8 dS/m, Freshwater)</option>
+            <option value="2.1">BED_03 — Giồng Trôm (2.1 dS/m, Mild Brackish)</option>
+            <option value="3.8">BED_05 — Ba Tri (3.8 dS/m, Coastal Saline)</option>
+            <option value="4.2">BED_06 — Ba Tri (4.2 dS/m, High Saline)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box" id="salt-result"></div>
+    </section>
+
+    <section id="tab-units" class="panel">
+      <h2>3. Catch the Mixed-Unit Bugs!</h2>
+      <p class="hint">Computers love to add numbers without checking units! Tap each mixed-unit item below to convert it to strict metric units (<strong>ha</strong>, <strong>hours</strong>, <strong>tonnes</strong>) and watch the true farm totals appear.</p>
+      <div class="card" id="unit-list"></div>
+      <div class="result-box" id="unit-result"></div>
+    </section>
+  </div>
+
+  <script>
+    const TASKS = [
+      { id: "TASK_01", crop: "Green Pomelo (Bưởi da xanh)", bed: "BED_01", farm: "FARM_CT", minD: 1, maxD: 3, hrs: 5.0, optCrew: "CREW_A", optDay: 1 },
+      { id: "TASK_02", crop: "Water Spinach (Rau muống)", bed: "BED_02", farm: "FARM_CT", minD: 1, maxD: 2, hrs: 3.0, optCrew: "CREW_A", optDay: 1 },
+      { id: "TASK_03", crop: "Chili Pepper (Ớt hiểm)", bed: "BED_03", farm: "FARM_GT", minD: 2, maxD: 4, hrs: 4.5, optCrew: "CREW_B", optDay: 2 },
+      { id: "TASK_04", crop: "Dragon Fruit (Thanh long)", bed: "BED_04", farm: "FARM_GT", minD: 2, maxD: 5, hrs: 4.0, optCrew: "CREW_B", optDay: 3 },
+      { id: "TASK_05", crop: "OM18 Salt-Tolerant Rice", bed: "BED_05", farm: "FARM_BT", minD: 3, maxD: 5, hrs: 5.5, optCrew: "CREW_C", optDay: 3 },
+      { id: "TASK_06", crop: "Dwarf Coconut (Dừa xiêm lùn)", bed: "BED_06", farm: "FARM_BT", minD: 1, maxD: 4, hrs: 4.0, optCrew: "CREW_C", optDay: 1 }
+    ];
+    const CREW_CAP = { CREW_A: 8.0, CREW_B: 8.0, CREW_C: 7.5 };
+    const CREW_HOME = { CREW_A: "FARM_CT", CREW_B: "FARM_GT", CREW_C: "FARM_BT" };
+
+    const UNIT_BUGS = [
+      { id: "u1", label: "BED_02 Area", raw: "3,500 m²", fixed: "0.35 ha", done: false },
+      { id: "u2", label: "BED_04 Area", raw: "4,000 m²", fixed: "0.40 ha", done: false },
+      { id: "u3", label: "BED_06 Area", raw: "5,000 m²", fixed: "0.50 ha", done: false },
+      { id: "u4", label: "CREW_B Daily Cap", raw: "480 minutes", fixed: "8.0 hours", done: false },
+      { id: "u5", label: "Water Spinach Yield", raw: "1,800 kg", fixed: "1.80 tonnes", done: false },
+      { id: "u6", label: "Chili Pepper Yield", raw: "1,450 kg", fixed: "1.45 tonnes", done: false },
+      { id: "u7", label: "Dwarf Coconut Yield", raw: "2,600 kg", fixed: "2.60 tonnes", done: false }
+    ];
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderTasks() {
+      const container = document.getElementById("task-cards");
+      container.innerHTML = TASKS.map((t, i) => `
+        <div class="card">
+          <div><span class="badge">${t.id}</span><span class="badge ok">${t.hrs} h</span></div>
+          <div style="font-weight:700; margin:6px 0 2px;">${t.crop}</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Bed ${t.bed} (${t.farm}) · Ripe: Day ${t.minD}–${t.maxD}</div>
+          <select id="day-${i}">
+            ${[1,2,3,4,5].map(d => `<option value="${d}" ${d === t.optDay ? "selected" : ""}>Day ${d}</option>`).join("")}
+          </select>
+          <select id="crew-${i}">
+            <option value="CREW_A" ${t.optCrew === "CREW_A" ? "selected" : ""}>CREW_A (Châu Thành · 8.0 h)</option>
+            <option value="CREW_B" ${t.optCrew === "CREW_B" ? "selected" : ""}>CREW_B (Giồng Trôm · 8.0 h)</option>
+            <option value="CREW_C" ${t.optCrew === "CREW_C" ? "selected" : ""}>CREW_C (Ba Tri · 7.5 h)</option>
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function loadOptimal() {
+      TASKS.forEach((t, i) => {
+        document.getElementById(`day-${i}`).value = t.optDay;
+        document.getElementById(`crew-${i}`).value = t.optCrew;
+      });
+      checkSchedule();
+    }
+
+    function checkSchedule() {
+      const issues = [];
+      const load = {};
+      let homeMatches = 0;
+
+      TASKS.forEach((t, i) => {
+        const day = Number(document.getElementById(`day-${i}`).value);
+        const crew = document.getElementById(`crew-${i}`).value;
+        if (day < t.minD || day > t.maxD) {
+          issues.push(`${t.id} (${t.crop}) is scheduled on Day ${day}, outside its ripe window Day ${t.minD}–${t.maxD}.`);
+        }
+        const key = `${crew}|${day}`;
+        load[key] = (load[key] || 0) + t.hrs;
+        if (CREW_HOME[crew] === t.farm) homeMatches += 1;
+      });
+
+      Object.entries(load).forEach(([k, hrs]) => {
+        const [crew, day] = k.split("|");
+        if (hrs > CREW_CAP[crew]) {
+          issues.push(`${crew} has ${hrs.toFixed(1)} h on Day ${day}, exceeding its ${CREW_CAP[crew]} h daily limit!`);
+        }
+      });
+
+      const box = document.getElementById("sched-result");
+      if (issues.length === 0) {
+        box.innerHTML = `<span class="badge ok">ORACLE PASS</span> Zero violations! All 6 crops harvested inside their ripe windows with <strong>${homeMatches}/6</strong> home-farm crew matches.`;
+      } else {
+        box.innerHTML = `<span class="badge bad">ORACLE CAUGHT ${issues.length} BUG(S)</span><ul>${issues.map(x => `<li>${x}</li>`).join("")}</ul>`;
+      }
+    }
+
+    function checkSalinity() {
+      const maxSalt = Number(document.getElementById("salt-crop").value);
+      const bedSalt = Number(document.getElementById("salt-bed").value);
+      const box = document.getElementById("salt-result");
+      const pct = Math.min(100, Math.round((bedSalt / maxSalt) * 100));
+      if (bedSalt <= maxSalt) {
+        box.innerHTML = `
+          <span class="badge ok">SAFE TO PLANT</span>
+          Bed salinity is <strong>${bedSalt} dS/m</strong>, which is within this crop's <strong>${maxSalt} dS/m</strong> tolerance.
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+      } else {
+        box.innerHTML = `
+          <span class="badge bad">TOO SALTY (OPS-04)</span>
+          Bed salinity is <strong>${bedSalt} dS/m</strong>, exceeding this crop's <strong>${maxSalt} dS/m</strong> limit! Pick a freshwater bed or a salt-tolerant crop like OM18 Rice or Dwarf Coconut.
+          <div class="bar-bg"><div class="bar-fill over" style="width:100%"></div></div>`;
+      }
+    }
+
+    function renderUnits() {
+      const list = document.getElementById("unit-list");
+      list.innerHTML = UNIT_BUGS.map((u, idx) => `
+        <div class="unit-row">
+          <div><strong>${u.label}</strong><div style="font-size:0.84rem; color:var(--muted);">${u.done ? u.fixed : u.raw}</div></div>
+          <button class="toggle-btn ${u.done ? "fixed" : ""}" onclick="toggleUnit(${idx})">${u.done ? "Normalized ✓" : "Convert to Metric"}</button>
+        </div>
+      `).join("");
+      const fixedCount = UNIT_BUGS.filter(u => u.done).length;
+      const box = document.getElementById("unit-result");
+      if (fixedCount === UNIT_BUGS.length) {
+        box.innerHTML = `<span class="badge ok">ALL 7 UNITS FIXED</span> True totals: <strong>2.80 ha</strong> farm area, <strong>17.55 tonnes</strong> harvest yield, and <strong>8.0 hours/day</strong> for CREW_B.`;
+      } else {
+        box.innerHTML = `<span class="badge warn">${fixedCount} / 7 CONVERTED</span> Without fixing mixed units, a naive script sums <code>kg + tonnes</code> into <strong>5,861.7</strong> instead of <strong>17.55 tonnes</strong>!`;
+      }
+    }
+
+    function toggleUnit(idx) {
+      UNIT_BUGS[idx].done = !UNIT_BUGS[idx].done;
+      renderUnits();
+    }
+
+    // Hydrate header stats from verified backend JSON when hosted on GitHub Pages
+    fetch("data/farmops_summary.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.summary_metrics) return;
+        document.getElementById("stat-area").textContent = `${d.summary_metrics.total_area_ha} ha`;
+        document.getElementById("stat-yield").textContent = `${d.summary_metrics.total_expected_yield_tonnes} t`;
+        document.getElementById("stat-labor").textContent = `${d.summary_metrics.total_labor_hours} h`;
+        document.getElementById("stat-home").textContent = `${d.summary_metrics.home_farm_assignments} / ${d.summary_metrics.total_tasks}`;
+      })
+      .catch(() => {});
+
+    renderTasks();
+    checkSchedule();
+    checkSalinity();
+    renderUnits();
+  </script>
+</body>
+</html>

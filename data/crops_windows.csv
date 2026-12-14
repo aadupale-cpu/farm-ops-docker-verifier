@@ -1,0 +1,7 @@
+task_id,crop_name,bed_id,min_harvest_day,max_harvest_day,labor_hours_required,max_salinity_ds_m,expected_yield_value,expected_yield_unit,priority_weight
+TASK_01,Green Pomelo (Bưởi da xanh),BED_01,1,3,5.0,1.5,4.2,tonnes,10
+TASK_02,Water Spinach (Rau muống),BED_02,1,2,3.0,1.8,1800,kg,8
+TASK_03,Chili Pepper (Ớt hiểm),BED_03,2,4,4.5,2.5,1450,kg,9
+TASK_04,Dragon Fruit (Thanh long),BED_04,2,5,4.0,2.8,3.6,tonnes,8
+TASK_05,OM18 Salt-Tolerant Rice,BED_05,3,5,5.5,4.5,3.9,tonnes,10
+TASK_06,Dwarf Coconut (Dừa xiêm lùn),BED_06,1,4,4.0,5.0,2600,kg,9

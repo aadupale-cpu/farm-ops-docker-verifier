@@ -1,0 +1,67 @@
+{
+  "timestamp_utc": "2026-12-14T20:27:25Z",
+  "run_mode": "SIMULATED_DRY_RUN",
+  "is_simulated": true,
+  "disclaimer": "SIMULATED DRY-RUN ONLY: Synthetic candidate responses used to validate rubric grading, fail-gates, and schema. Execute notebooks/hf_6llm_farmops_benchmark.ipynb in --mode live on GPU for real Hugging Face model scores.",
+  "models_configured": 6,
+  "traps_per_model": 6,
+  "total_rows": 36,
+  "skipped_models": [],
+  "leaderboard": [
+    {
+      "model_short_name": "Inkling-2-Mini",
+      "hf_model_id": "thinkingmachines/Inkling-2-Mini",
+      "family": "Inkling",
+      "mean_score": 100.0,
+      "gold_traps": "6/6",
+      "hard_gate_fails": 0,
+      "is_simulated": true
+    },
+    {
+      "model_short_name": "Qwen3-4B-Instruct",
+      "hf_model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "family": "Qwen",
+      "mean_score": 100.0,
+      "gold_traps": "6/6",
+      "hard_gate_fails": 0,
+      "is_simulated": true
+    },
+    {
+      "model_short_name": "DeepSeek-R1-Distill-Qwen-7B",
+      "hf_model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "family": "DeepSeek",
+      "mean_score": 97.5,
+      "gold_traps": "5/6",
+      "hard_gate_fails": 0,
+      "is_simulated": true
+    },
+    {
+      "model_short_name": "Gemma-4-E2B-it",
+      "hf_model_id": "google/gemma-4-E2B-it",
+      "family": "Gemma",
+      "mean_score": 97.5,
+      "gold_traps": "5/6",
+      "hard_gate_fails": 0,
+      "is_simulated": true
+    },
+    {
+      "model_short_name": "Llama-3.1-8B-Instruct",
+      "hf_model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "family": "Llama",
+      "mean_score": 85.83,
+      "gold_traps": "5/6",
+      "hard_gate_fails": 1,
+      "is_simulated": true
+    },
+    {
+      "model_short_name": "Phi-4-mini-instruct",
+      "hf_model_id": "microsoft/Phi-4-mini-instruct",
+      "family": "Phi",
+      "mean_score": 83.33,
+      "gold_traps": "5/6",
+      "hard_gate_fails": 1,
+      "is_simulated": true
+    }
+  ],
+  "csv_path": "results/llm_benchmark_scores_simulated.csv"
+}

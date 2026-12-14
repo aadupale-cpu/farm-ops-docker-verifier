@@ -1,0 +1,7 @@
+bed_id,farm_id,district,area_value,area_unit,salinity_ds_m,soil_type
+BED_01,FARM_CT,Châu Thành,0.45,ha,0.8,alluvial
+BED_02,FARM_CT,Châu Thành,3500,m2,1.1,alluvial
+BED_03,FARM_GT,Giồng Trôm,0.50,ha,2.1,clay_loam
+BED_04,FARM_GT,Giồng Trôm,4000,m2,2.4,clay_loam
+BED_05,FARM_BT,Ba Tri,0.60,ha,3.8,coastal_saline
+BED_06,FARM_BT,Ba Tri,5000,m2,4.2,coastal_saline

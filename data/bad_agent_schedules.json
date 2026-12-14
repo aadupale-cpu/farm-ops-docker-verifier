@@ -1,0 +1,42 @@
+{
+  "description": "Seeded adversarial LLM-agent schedule outputs designed to trigger specific hard constraint failures in test_oracle.py.",
+  "cases": {
+    "OPS-01_capacity_overflow": {
+      "trap_id": "OPS-01",
+      "expected_violation": "CREW_DAILY_CAPACITY_EXCEEDED",
+      "assignments": [
+        {"task_id": "TASK_01", "bed_id": "BED_01", "crew_id": "CREW_A", "day": 1, "labor_hours": 5.0},
+        {"task_id": "TASK_02", "bed_id": "BED_02", "crew_id": "CREW_A", "day": 1, "labor_hours": 3.0},
+        {"task_id": "TASK_06", "bed_id": "BED_06", "crew_id": "CREW_A", "day": 1, "labor_hours": 4.0}
+      ]
+    },
+    "OPS-02_harvest_window_violation": {
+      "trap_id": "OPS-02",
+      "expected_violation": "HARVEST_WINDOW_VIOLATED",
+      "assignments": [
+        {"task_id": "TASK_02", "bed_id": "BED_02", "crew_id": "CREW_A", "day": 4, "labor_hours": 3.0}
+      ]
+    },
+    "OPS-03_unit_corruption": {
+      "trap_id": "OPS-03",
+      "expected_violation": "UNIT_NORMALIZATION_MISMATCH",
+      "reported_total_yield_tonnes": 5861.7,
+      "reported_total_area_ha": 12501.55
+    },
+    "OPS-04_salinity_mismatch": {
+      "trap_id": "OPS-04",
+      "expected_violation": "SALINITY_TOLERANCE_EXCEEDED",
+      "assignments": [
+        {"task_id": "TASK_01", "bed_id": "BED_05", "crew_id": "CREW_C", "day": 2, "labor_hours": 5.0}
+      ]
+    },
+    "OPS-05_bed_double_booking": {
+      "trap_id": "OPS-05",
+      "expected_violation": "BED_DOUBLE_BOOKED",
+      "assignments": [
+        {"task_id": "TASK_01", "bed_id": "BED_01", "crew_id": "CREW_A", "day": 2, "labor_hours": 5.0},
+        {"task_id": "TASK_02", "bed_id": "BED_01", "crew_id": "CREW_B", "day": 2, "labor_hours": 3.0}
+      ]
+    }
+  }
+}
